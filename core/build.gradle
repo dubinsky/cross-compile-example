@@ -1,5 +1,6 @@
 plugins {
   id 'org.podval.tools.scala'
+  id 'org.podval.conventions'
 }
 
 scala.scalaVersion = scalaVersion
