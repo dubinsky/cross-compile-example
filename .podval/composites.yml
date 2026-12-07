@@ -1,0 +1,7 @@
+repo: dubinsky/cross-compile-example
+self: Podval/cross-compile-example
+includes:
+  - repo: dubinsky/podval-gradle
+    path: Podval/podval-gradle
+  - repo: dubinsky/scalajs-gradle
+    path: Podval/scalajs-gradle
