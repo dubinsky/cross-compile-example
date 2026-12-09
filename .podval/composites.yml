@@ -3,5 +3,7 @@ self: Podval/cross-compile-example
 includes:
   - repo: dubinsky/podval-gradle
     path: Podval/podval-gradle
+    property: podvalGradleDir
   - repo: dubinsky/scalajs-gradle
     path: Podval/scalajs-gradle
+    property: scalajsGradleDir
