@@ -1,7 +1,7 @@
 package example
 
-import hedgehog.*
-import hedgehog.runner.*
+import hedgehog.{Gen, Property, Range, Syntax}
+import hedgehog.runner.{Properties, Test, property}
 
 object HedgehogScalaJSTest extends Properties {
   def tests: List[Test] =

@@ -1,6 +1,6 @@
 package example
 
-import zio.test.*
+import zio.test.{Spec, TestEnvironment, ZIOSpecDefault, assertTrue, suite, test}
 
 object ZIOTestScalaJSTest extends ZIOSpecDefault {
   override def spec: Spec[TestEnvironment, Any] = suite("ZIOTestTest")(

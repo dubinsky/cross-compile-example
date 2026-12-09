@@ -1,6 +1,6 @@
 package example
 
-import scalaprops.*
+import scalaprops.{Property, Scalaprops}
 
 object ScalapropsScalaNativeTest extends Scalaprops {
   property("revAndRevIsOriginal") = Property.forAll { (xs: List[Int]) => xs.reverse.reverse == xs }

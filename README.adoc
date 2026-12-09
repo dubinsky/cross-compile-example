@@ -1,8 +1,7 @@
 = Gradle Scala Cross-Compile Example
 
-This example cross-compiles Scala to https://www.scala-js.org/[Scala.js],
-https://scala-native.org/[Scala Native], and the JVM with https://gradle.org/[Gradle]
-and https://github.com/dubinsky/scalajs-gradle[scalajs-gradle].
+This example cross-compiles Scala to https://www.scala-js.org/[Scala.js], https://scala-native.org/[Scala Native], and
+the JVM with https://gradle.org/[Gradle] and https://github.com/dubinsky/scalajs-gradle[scalajs-gradle].
 
 It is inspired by https://github.com/scala-js/scalajs-cross-compile-example[scalajs-cross-compile-example].
 
@@ -17,3 +16,32 @@ The plugin adds the backend libraries, compiler plugins, and linker.
 `more` is a separate Scala.js project.
 `more/gradle.properties` sets `org.podval.tools.backend` to `Scala.js`.
 A value in `build.gradle` would be too late.
+
+== Shared sources and Scala versions
+
+`gradle.properties` pins `scalaVersion` to `3.10.1`.
+Scala 2.13.18 and 2.12.21 are checked from this directory, one invocation each.
+Each Gradle project has its own `build/` directory.
+`clean` on every pass keeps a later `-PscalaVersion` from reusing class files written for another Scala version.
+
+[source,shell]
+----
+for v in 3.10.1 2.13.18 2.12.21; do ./gradlew clean check -PscalaVersion=$v; done
+----
+
+The same loop is in the scalajs-gradle manual, under "Building for Specific Scala Version".
+The three versions are that manual's `version-scala`, `version-scala-213`, and `version-scala-212`.
+
+`check` compiles `src/main/scala` and `src/test/scala` on every pass.
+Sixteen specs under `src/test/scala` spell their imports: `import pkg.Name` or `import pkg.{A, B}`.
+Those sixteen do not use `import pkg.*` or `import pkg._`.
+Scala 3 is compiled with `-source:future`, which rejects `import pkg._`.
+Scala 2 is compiled without `-source:future` and without `-Xsource:3`, which rejects `import pkg.*`.
+
+Code that cannot be written in that intersection lives in a version-specific root.
+`core/src/main/scala-3/example/ScalaVersionSpecific.scala` and the `scala-2.13` and `scala-2.12` copies are that
+pattern.
+`core/native/src/test/scala-3/example/AirSpecScalaNativeTest.scala` and
+`core/native/src/test/scala-3/example/ZIOTestScalaNativeTest.scala` are compiled only for Scala 3.
+They keep `import wvlet.airspec.*` and `import zio.test.*`.
+Those two are not part of the sixteen.

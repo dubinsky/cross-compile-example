@@ -1,6 +1,6 @@
 package example
 
-import utest.*
+import utest.{TestSuite, Tests, assert, test}
 
 object UTestTest extends TestSuite {
   val tests: Tests = Tests {
