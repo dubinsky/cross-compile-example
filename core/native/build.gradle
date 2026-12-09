@@ -7,6 +7,7 @@ dependencies {
   testImplementation scalaBackend.testFramework(JUnit4ScalaNative)
   if (scalaBackend.scala3) {
     testImplementation scalaBackend.testFramework(AirSpec)
+    testImplementation scalaBackend.testFramework(ZioTest)
   }
   testImplementation scalaBackend.testFramework(Hedgehog)
   testImplementation scalaBackend.testFramework(MUnit)
@@ -16,7 +17,6 @@ dependencies {
   testImplementation scalaBackend.testFramework(Specs2)
   testImplementation scalaBackend.testFramework(UTest)
   testImplementation scalaBackend.testFramework(WeaverTest)
-  testImplementation scalaBackend.testFramework(ZioTest)
 }
 
 link {
