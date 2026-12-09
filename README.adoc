@@ -20,19 +20,25 @@ A value in `build.gradle` would be too late.
 == Shared sources and Scala versions
 
 `gradle.properties` pins `scalaVersion` to `3.10.1`.
-Scala 2.13.18 and 2.12.21 are checked from this directory, one invocation each.
-Each Gradle project has its own `build/` directory.
-`clean` on every pass keeps a later `-PscalaVersion` from reusing class files written for another Scala version.
+A plain `./gradlew build` uses that version.
+`bin/check-scala-versions` builds every supported Scala version.
+The example's CI runs that script, and so does the composite drift job for this repository.
 
 [source,shell]
 ----
-for v in 3.10.1 2.13.18 2.12.21; do ./gradlew clean check -PscalaVersion=$v; done
+./bin/check-scala-versions
 ----
 
-The same loop is in the scalajs-gradle manual, under "Building for Specific Scala Version".
-The three versions are that manual's `version-scala`, `version-scala-213`, and `version-scala-212`.
+The script runs `clean build` for 3.10.1, 3.7.4, 2.13.18, and 2.12.21.
+Those are the `versionDefault` values of `ScalaBinaryVersion` in scalajs-gradle.
+3.10.1 uses `scala3-library`.
+3.7.4 is the newest Scala 3 that still uses `scala-library`.
+The dependency-updates workflow does not rewrite the script.
+Change it in the same commit that changes those defaults.
+Each Gradle project has its own `build/` directory.
+`clean` on every pass keeps a later `-PscalaVersion` from reusing class files written for another Scala version.
 
-`check` compiles `src/main/scala` and `src/test/scala` on every pass.
+Each pass compiles `src/main/scala` and `src/test/scala`.
 Sixteen specs under `src/test/scala` spell their imports: `import pkg.Name` or `import pkg.{A, B}`.
 Those sixteen do not use `import pkg.*` or `import pkg._`.
 Scala 3 is compiled with `-source:future`, which rejects `import pkg._`.

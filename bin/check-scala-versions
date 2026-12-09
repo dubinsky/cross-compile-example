@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# One Scala version per Gradle invocation. The plugin does not build several at once,
+# and each project keeps class files in its own build/ directory, so every pass cleans.
+#
+# These are the versionDefault values of ScalaBinaryVersion in scalajs-gradle:
+#   3.10.1  Scala3WithScala3Library  (scala3-library; Scala 3.8 and newer)
+#   3.7.4   Scala3WithScala2Library  (scala-library; newest Scala 3 before 3.8)
+#   2.13.18 Scala2_13
+#   2.12.21 Scala2_12
+# The dependency-updates workflow does not rewrite this list.
+# Change it in the same commit that changes those defaults.
+
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+for version in 3.10.1 3.7.4 2.13.18 2.12.21; do
+  echo "=== Scala ${version} ==="
+  ./gradlew clean build -PscalaVersion="${version}"
+done
