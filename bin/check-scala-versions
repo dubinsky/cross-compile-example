@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # One Scala version per Gradle invocation. The plugin does not build several at once,
 # and each project keeps class files in its own build/ directory, so every pass cleans.
+# Each pass is one Gradle run. Wait 30 minutes for that pass.
+# A 15-minute shell cap is not the result.
 #
 # These are the versionDefault values of ScalaBinaryVersion in scalajs-gradle:
 #   3.10.1  Scala3WithScala3Library  (scala3-library; Scala 3.8 and newer)
