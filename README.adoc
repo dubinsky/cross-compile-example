@@ -42,7 +42,9 @@ Scala 2 is compiled without `-source:future` and without `-Xsource:3`, which rej
 Code that cannot be written in that intersection lives in a version-specific root.
 `core/src/main/scala-3/example/ScalaVersionSpecific.scala` and the `scala-2.13` and `scala-2.12` copies are that
 pattern.
-`core/native/src/test/scala-3/example/AirSpecScalaNativeTest.scala` and
-`core/native/src/test/scala-3/example/ZIOTestScalaNativeTest.scala` are compiled only for Scala 3.
-They keep `import wvlet.airspec.*` and `import zio.test.*`.
-Those two are not part of the sixteen.
+`core/native/src/test/scala-3/example/AirSpecScalaNativeTest.scala` is compiled only for Scala 3.
+It keeps `import wvlet.airspec.*`.
+That spec is not part of the sixteen.
+`core/native/src/test/scala/example/ZIOTestScalaNativeTest.scala` spells
+`import zio.test.{Spec, TestEnvironment, ZIOSpecDefault, assertTrue, suite, test}` and is compiled for every Scala
+version.
