@@ -34,8 +34,7 @@ Each Gradle project has its own `build/` directory.
 `clean` on every pass keeps a later `-PscalaVersion` from reusing class files written for another Scala version.
 
 Each pass compiles `src/main/scala` and `src/test/scala`.
-Sixteen specs under `src/test/scala` spell their imports: `import pkg.Name` or `import pkg.{A, B}`.
-Those sixteen do not use `import pkg.*` or `import pkg._`.
+Specs under `src/test/scala` spell their imports: `import pkg.Name` or `import pkg.{A, B}`, and do not use `import pkg.*` or `import pkg._`.
 Scala 3 is compiled with `-source:future`, which rejects `import pkg._`.
 Scala 2 is compiled without `-source:future` and without `-Xsource:3`, which rejects `import pkg.*`.
 
@@ -44,7 +43,4 @@ Code that cannot be written in that intersection lives in a version-specific roo
 pattern.
 `core/native/src/test/scala-3/example/AirSpecScalaNativeTest.scala` is compiled only for Scala 3.
 It keeps `import wvlet.airspec.*`.
-That spec is not part of the sixteen.
-`core/native/src/test/scala/example/ZIOTestScalaNativeTest.scala` spells
-`import zio.test.{Spec, TestEnvironment, ZIOSpecDefault, assertTrue, suite, test}` and is compiled for every Scala
-version.
+
