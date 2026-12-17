@@ -1,16 +1,16 @@
 # cross-compile-example
 
-The supported Scala versions live only in `bin/check-scala-versions`.
-Change that script in the same commit that changes `ScalaBinaryVersion` defaults in scalajs-gradle.
-The dependency-updates run must not rewrite the script.
-The local and CI command is `./bin/check-scala-versions`.
-`scalajs-gradle` runs this script as part of its gate.
-The script runs `./gradlew clean build` once per Scala version, and each pass cleans.
-A CI run of one build is about 7 to 9 minutes.
-Wait 30 minutes for each pass.
-Block the shell for that pass.
-When the shell timeout is in milliseconds, that is 1800000.
-A return at 10 minutes or at 15 minutes is not the result of that pass.
+The Scala versions live in `settings.gradle`.
+They are the `versionDefault` values of `ScalaBinaryVersion` in scalajs-gradle.
+Change that map in the same commit that changes those defaults.
+The dependency-updates run must not rewrite the map.
+The local and CI command is `./gradlew build`.
+One invocation builds every Scala version.
+Wait 60 minutes.
+Block the shell for that command.
+When the shell timeout is in milliseconds, that is 3600000.
+A return at 10 minutes or at 15 minutes is not the result.
+If the build is still running, wait again until Gradle prints `BUILD SUCCESSFUL` or `BUILD FAILED`.
 Master requires a pull request.
 A direct push can still be accepted.
 That bypass is not how changes land.

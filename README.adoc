@@ -5,35 +5,35 @@ the JVM with https://gradle.org/[Gradle] and https://github.com/dubinsky/scalajs
 
 It is inspired by https://github.com/scala-js/scalajs-cross-compile-example[scalajs-cross-compile-example].
 
-`settings.gradle` applies `org.podval.tools.scala.settings` and calls `scalaBackend.includeBackendProjects()`.
-That includes `core/js`, `core/jvm`, `core/native`, `core/shared`, and `core/js-native`.
-Project names can still be changed after that include.
+`settings.gradle` holds one parent per Scala version: `3.10.1`, `3.7.4`, `2.13.18`, and `2.12.21`.
+Those are the `versionDefault` values of `ScalaBinaryVersion` in scalajs-gradle.
+Each parent uses the `core` directory.
+Each `*More` project uses the `more` directory.
+`scalaBackend.includeBackendProjects()` includes `js`, `jvm`, `native`, `shared`, and `js-native` under every parent.
+It names each of those projects from its path, so `:v310:js` becomes `:v310:v310-js`.
+The directory stays `js`.
 
-`core/build.gradle` applies the project plugin and sets the Scala version.
+`core/build.gradle` applies the project plugin and sets `scala.scalaVersion` from `crossScalaVersion`.
 Each backend build script adds only the test frameworks it runs, and configures `link` or `run`.
 The plugin adds the backend libraries, compiler plugins, and linker.
 
-`more` is a separate Scala.js project.
+`more` is a separate Scala.js project for each Scala version.
 `more/gradle.properties` sets `org.podval.tools.backend` to `Scala.js`.
 A value in `build.gradle` would be too late.
+Each More project depends on that version's js project.
 
-== Shared sources and Scala versions
-
-`gradle.properties` pins `scalaVersion` to `3.10.1`.
-A plain `./gradlew build` uses that version.
-`bin/check-scala-versions` builds every supported Scala version.
-The example's CI runs that script, and so does the composite drift job for this repository.
+== One build
 
 [source,shell]
 ----
-./bin/check-scala-versions
+./gradlew build
 ----
 
-The version list is in that script.
-Each Gradle project has its own `build/` directory.
-`clean` on every pass keeps a later `-PscalaVersion` from reusing class files written for another Scala version.
+Outputs go to `build-versions/`, one directory per project path.
+`core/` and `more/` are shared, so class files from one Scala version do not land on another.
+`package.json` and `node_modules` stay in the shared `js` and `more` directories.
+Those Node files are the same for every Scala version.
 
-Each pass compiles `src/main/scala` and `src/test/scala`.
 Specs under `src/test/scala` spell their imports: `import pkg.Name` or `import pkg.{A, B}`, and do not use `import pkg.*` or `import pkg._`.
 Scala 3 is compiled with `-source:future`, which rejects `import pkg._`.
 Scala 2 is compiled without `-source:future` and without `-Xsource:3`, which rejects `import pkg.*`.
@@ -41,6 +41,10 @@ Scala 2 is compiled without `-source:future` and without `-Xsource:3`, which rej
 Code that cannot be written in that intersection lives in a version-specific root.
 `core/src/main/scala-3/example/ScalaVersionSpecific.scala` and the `scala-2.13` and `scala-2.12` copies are that
 pattern.
+Both `3.10.1` and `3.7.4` compile the `scala-3` root.
 `core/native/src/test/scala-3/example/AirSpecScalaNativeTest.scala` is compiled only for Scala 3.
 It keeps `import wvlet.airspec.*`.
 
+Two projects that use the same directory are duplicate content roots in IntelliJ.
+A single-version project, selected with `-PscalaVersion`, is the layout for editing one version.
+That loop is described in the scalajs-gradle README.

@@ -37,14 +37,36 @@ dependencyResolutionManagement {
 
 rootProject.name = 'crosscompile'
 
-include 'core'
-include 'more'
+// These are the versionDefault values of ScalaBinaryVersion in scalajs-gradle.
+// One Gradle project has one Scala version, so each version is its own parent.
+// The dependency-updates workflow does not rewrite this map.
+def scalaVersions = [
+  v310: '3.10.1',
+  v374: '3.7.4',
+  v213: '2.13.18',
+  v212: '2.12.21'
+]
+
+scalaVersions.each { key, version ->
+  include key
+  project(":${key}").projectDir = file('core')
+  include "${key}More"
+  project(":${key}More").projectDir = file('more')
+}
+
 include 'aggregate'
 
-// Directory names select the backend. Project names can still be changed afterwards.
+// Directory names select the backend. includeBackendProjects names each project from its path:
+// :v310:js becomes :v310:v310-js. The directory stays js.
 scalaBackend.includeBackendProjects()
 
-project(':core:jvm').name = 'example-core-jvm'
-project(':core:js').name = 'example-core-js'
-project(':core:native').name = 'example-core-native'
-project(':more').name = 'example-more'
+gradle.beforeProject { project ->
+  scalaVersions.each { key, version ->
+    def inVersion = project.path == ":${key}" || project.path.startsWith(":${key}:")
+    def isMore = project.path == ":${key}More"
+    if (inVersion || isMore) {
+      project.ext.crossScalaVersion = version
+      project.ext.crossVersionKey = key
+    }
+  }
+}

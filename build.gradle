@@ -8,6 +8,9 @@ version = '0.0.1'
 subprojects {
   group = rootProject.group
   version = rootProject.version
+  // Four versions share core/ and more/. Outputs stay out of those trees, and out of this project's build/.
+  def rel = path.substring(1).replace(':', '/')
+  layout.buildDirectory.set(rootProject.layout.projectDirectory.dir("build-versions/${rel}"))
   pluginManager.withPlugin('org.podval.conventions') {
     podval.javaOutputVersion = 17
   }
