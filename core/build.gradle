@@ -3,4 +3,4 @@ plugins {
   id 'org.podval.conventions'
 }
 
-scala.scalaVersion = scalaVersion
+scala.scalaVersion = crossScalaVersion

@@ -4,6 +4,7 @@ hs_err_pid*
 .gradle
 .idea
 build
+build-versions
 node_modules
 package.json
 package-lock.json

@@ -5,10 +5,12 @@ plugins {
 }
 
 dependencies {
-  testReportAggregation project(':core:example-core-jvm')
-  testReportAggregation project(':core:example-core-js')
-  testReportAggregation project(':core:example-core-native')
-  testReportAggregation project(':example-more')
+  ['v310', 'v374', 'v213', 'v212'].each { key ->
+    ['jvm', 'js', 'native'].each { backend ->
+      testReportAggregation project(":${key}:${key}-${backend}")
+    }
+    testReportAggregation project(":${key}More")
+  }
 }
 
 reporting {
