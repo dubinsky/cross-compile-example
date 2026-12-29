@@ -3,11 +3,10 @@ plugins {
   id 'org.podval.conventions'
 }
 
-import org.podval.tools.jvm.JUnit4Jvm
 import org.podval.tools.test.framework.*
 
 dependencies {
-  testImplementation scalaBackend.testFramework(JUnit4Jvm)
+  testImplementation scalaBackend.junit4()
   testImplementation scalaBackend.testFramework(AirSpec)
   testImplementation scalaBackend.testFramework(Hedgehog)
   testImplementation scalaBackend.testFramework(MUnit)

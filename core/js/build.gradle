@@ -1,10 +1,9 @@
-import org.podval.tools.scalajs.JUnit4ScalaJS
 import org.podval.tools.test.framework.*
 
 apply plugin: 'org.podval.conventions'
 
 dependencies {
-  testImplementation scalaBackend.testFramework(JUnit4ScalaJS)
+  testImplementation scalaBackend.junit4()
   testImplementation scalaBackend.testFramework(AirSpec)
   testImplementation scalaBackend.testFramework(Hedgehog)
   testImplementation scalaBackend.testFramework(MUnit)

@@ -1,10 +1,9 @@
-import org.podval.tools.scalanative.JUnit4ScalaNative
 import org.podval.tools.test.framework.*
 
 apply plugin: 'org.podval.conventions'
 
 dependencies {
-  testImplementation scalaBackend.testFramework(JUnit4ScalaNative)
+  testImplementation scalaBackend.junit4()
   if (scalaBackend.scala3) {
     testImplementation scalaBackend.testFramework(AirSpec)
   }
