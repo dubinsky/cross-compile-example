@@ -2,9 +2,6 @@ import org.podval.tools.test.framework.*
 
 apply plugin: 'org.podval.conventions'
 
-// conventions replaces the inherited scala.scalaVersion convention with the unset scalaVersion property.
-scala.scalaVersion = crossScalaVersion
-
 dependencies {
   testImplementation scalaBackend.junit4()
   if (scalaBackend.scala3) {
