@@ -5,9 +5,6 @@ plugins {
 
 import org.podval.tools.test.framework.*
 
-// conventions replaces the inherited scala.scalaVersion convention with the unset scalaVersion property.
-scala.scalaVersion = crossScalaVersion
-
 dependencies {
   testImplementation scalaBackend.junit4()
   testImplementation scalaBackend.testFramework(AirSpec)
